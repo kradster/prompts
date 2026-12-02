@@ -1,1 +1,15 @@
+Investigate and fix the remaining reliability issues in the asynchronous request and subscription architecture.
 
+1. Replace shared mutable upload state with isolated request contexts. Evaluate a Map-based architecture and choose a reliable correlation key based on available message identifiers.
+2. Handle concurrent uploads, including multiple users uploading the same entity.
+3. Ensure events are delivered only to the correct authorized user.
+4. Handle out-of-order messages, duplicate messages, late acknowledgements and incomplete data.
+5. Implement context cleanup and prevent memory leaks. Distinguish acknowledgement timeout from actual processing failure.
+6. Investigate startup initialization failure and subscription recovery. Do not change the server handshake protocol without evidence.
+7. Remove raw acknowledgement content from logs. Use validated status and safe metadata.
+8. Measure queue waiting time, send duration and acknowledgement latency separately.
+9. Preserve existing API contracts, message protocols and frontend behaviour.
+10. Keep the existing timeout and do not automatically retry business requests.
+11. Add regression tests for all identified issues and ensure existing tests continue to pass.
+
+First propose the architecture, explain trade-offs and identify affected files. Wait for approval before implementing structural changes. Keep each fix independent and suitable for rollback.
